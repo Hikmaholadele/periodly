@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Temporary problem | Periodly{% endblock %}
+{% block content %}
+<section class="history-empty-state">
+    <h1>Something went wrong</h1>
+    <p>A temporary server problem occurred. Please try again.</p>
+    <a class="primary-button" href="{{ url_for('landing') }}">Return home</a>
+</section>
+{% endblock %}

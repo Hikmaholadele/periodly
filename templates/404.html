@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found | Periodly{% endblock %}
+{% block content %}
+<section class="history-empty-state">
+    <h1>Page not found</h1>
+    <p>The page you requested does not exist.</p>
+    <a class="primary-button" href="{{ url_for('landing') }}">Return home</a>
+</section>
+{% endblock %}

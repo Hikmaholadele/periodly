@@ -13,19 +13,20 @@
 </head>
 
 <body>
-
     <header class="site-header">
-        <a href="{{ url_for('landing') }}" class="logo">
+        <a href="{{ url_for('landing') }}" class="logo" aria-label="Periodly home">
             Periodly
         </a>
-
-        <nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Primary navigation">
             {% if session.get("user_id") %}
                 <a href="{{ url_for('dashboard') }}">Dashboard</a>
                 <a href="{{ url_for('history') }}">History</a>
                 <a href="{{ url_for('log_period') }}">Log Period</a>
-
                 <form action="{{ url_for('logout') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <button type="submit">Sign Out</button>
                 </form>
             {% else %}

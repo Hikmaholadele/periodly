@@ -43,6 +43,20 @@
                 </h2>
             </div>
         </div>
+        <div class="history-summary-card">
+            <span class="history-summary-icon">↗</span>
+            <div>
+                <p>Average Cycle</p>
+                <h2>{% if average_cycle_length %}{{ average_cycle_length }} days{% else %}Not enough data{% endif %}</h2>
+            </div>
+        </div>
+        <div class="history-summary-card">
+            <span class="history-summary-icon">◷</span>
+            <div>
+                <p>Average Period</p>
+                <h2>{% if average_period_length %}{{ average_period_length }} days{% else %}Not enough data{% endif %}</h2>
+            </div>
+        </div>
     </div>
 
     <div class="history-section-heading">
@@ -56,7 +70,7 @@
         <div class="history-list">
 
             {% for item in history_periods %}
-                {% set period = item["period"] %}
+                {% set period = item %}
 
                 <article class="history-card">
 
@@ -65,20 +79,20 @@
 
                         <div class="history-card-heading">
                             <h3>
-                                {{ period['start_date']|date if false else period['start_date'] }}
+                                {{ period.start_date.strftime("%B %d, %Y") }}
                             </h3>
 
                             <p>
-                                {% if period['end_date'] %}
-                                    {{ period['start_date'] }} — {{ period['end_date'] }}
+                                {% if period.end_date %}
+                                    {{ period.start_date.strftime("%b %d, %Y") }} — {{ period.end_date.strftime("%b %d, %Y") }}
                                 {% else %}
-                                    Started {{ period['start_date'] }} · Ongoing
+                                    Started {{ period.start_date.strftime("%b %d, %Y") }} · Ongoing
                                 {% endif %}
                             </p>
                         </div>
 
-                        <span class="flow-badge flow-badge-{{ period['flow']|lower }}">
-                            {{ period['flow']|capitalize if period['flow'] else 'Not specified' }}
+                        <span class="flow-badge flow-badge-{{ period.flow|lower }}">
+                            {{ period.flow|capitalize if period.flow else 'Not specified' }}
                         </span>
                     </div>
 
@@ -87,9 +101,10 @@
                         <div class="history-detail">
                             <span class="history-detail-label">Duration</span>
                             <span class="history-detail-value">
-                                {% if period['end_date'] %}
-                                    {{ item.get('duration', '—') }}
-                                    {% if item.get('duration') == 1 %}day{% else %}days{% endif %}
+                                {% if period.end_date %}
+                                        {% set duration = ((period.end_date - period.start_date).days + 1) %}
+                                        {{ duration }}
+                                        {% if duration == 1 %}day{% else %}days{% endif %}
                                 {% else %}
                                     Ongoing
                                 {% endif %}
@@ -99,16 +114,16 @@
                         <div class="history-detail">
                             <span class="history-detail-label">Flow level</span>
                             <span class="history-detail-value">
-                                {{ period['flow']|capitalize if period['flow'] else 'Not specified' }}
+                                {{ period.flow|capitalize if period.flow else 'Not specified' }}
                             </span>
                         </div>
 
                         <div class="history-symptoms">
                             <span class="history-detail-label">Symptoms</span>
 
-                            {% if period['symptoms'] %}
+                            {% if period.symptoms %}
                                 <div class="history-symptom-list">
-                                    {% for symptom in period['symptoms'].split(',') %}
+                                    {% for symptom in period.symptoms.split(',') %}
                                         <span class="history-symptom">
                                             {{ symptom.strip()|capitalize }}
                                         </span>
@@ -120,12 +135,18 @@
                                 </p>
                             {% endif %}
                         </div>
+                        {% if period.notes %}
+                            <div class="history-symptoms">
+                                <span class="history-detail-label">Personal notes</span>
+                                <p class="history-no-symptoms">{{ period.notes }}</p>
+                            </div>
+                        {% endif %}
 
                     </div>
 
                     <div class="history-actions">
                         <a
-                            href="{{ url_for('edit_period', period_id=period['id']) }}"
+                            href="{{ url_for('edit_period', period_id=period.id) }}"
                             class="secondary-button"
                         >
                             Edit
@@ -133,9 +154,10 @@
 
                         <form
                             method="POST"
-                            action="{{ url_for('delete_period', period_id=period['id']) }}"
-                            onsubmit="return confirm('Are you sure you want to permanently delete this period record?');"
+                            action="{{ url_for('delete_period', period_id=period.id) }}"
+                            data-confirm="Are you sure you want to permanently delete this period record?"
                         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                             <button type="submit" class="delete-button">
                                 Delete
                             </button>

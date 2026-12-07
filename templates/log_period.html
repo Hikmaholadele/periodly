@@ -33,6 +33,7 @@
         method="POST"
         class="log-period-form"
     >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <!-- Dates -->
 
@@ -206,6 +207,21 @@
 
             </div>
 
+        </div>
+
+        <!-- Personal notes -->
+        <div class="form-section">
+            <div class="form-section-heading">
+                <span class="section-number">04</span>
+                <div>
+                    <h2>Personal notes</h2>
+                    <p>Optional details you would like to remember.</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" maxlength="1000" placeholder="Anything else you'd like to record?">{{ request.form.get('notes', '') }}</textarea>
+            </div>
         </div>
 
 

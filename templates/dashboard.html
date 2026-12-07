@@ -65,13 +65,13 @@
 
                 <div class="progress-labels">
                     <span>Cycle day {{ cycle_day }}</span>
-                    <span>{{ average_cycle_length }} days</span>
+                    <span>{% if average_cycle_length %}{{ average_cycle_length }} days{% else %}Not enough data{% endif %}</span>
                 </div>
 
                 <div class="progress-track">
                     <div
                         class="progress-fill"
-                        style="width: {{ ((cycle_day / average_cycle_length) * 100) if cycle_day and cycle_day < average_cycle_length else 100 }}%;"
+                        style="width: {{ ((cycle_day / average_cycle_length) * 100) if cycle_day and average_cycle_length and cycle_day < average_cycle_length else (100 if cycle_day and average_cycle_length else 0) }}%;"
                     ></div>
                 </div>
 
@@ -88,7 +88,7 @@
 
             <div>
                 <p class="card-label">AVERAGE CYCLE</p>
-                <h3>{{ average_cycle_length }} days</h3>
+                <h3>{% if average_cycle_length %}{{ average_cycle_length }} days{% else %}Not enough data{% endif %}</h3>
                 <p class="card-muted">Based on your history</p>
             </div>
 
@@ -103,7 +103,7 @@
 
             <div>
                 <p class="card-label">PERIOD LENGTH</p>
-                <h3>{{ average_period_length }} days</h3>
+                <h3>{% if average_period_length %}{{ average_period_length }} days{% else %}Not enough data{% endif %}</h3>
                 <p class="card-muted">Average duration</p>
             </div>
 
@@ -265,9 +265,7 @@
 
     <div class="recent-periods">
 
-    {% for item in recent_periods %}
-
-        {% set period = item["period"] %}
+    {% for period in recent_periods %}
 
         <div class="recent-period">
 
@@ -278,19 +276,20 @@
             <div class="recent-period-info">
 
                 <strong>
-                    {{ period["start_date"] }}
+                    {{ period.start_date.strftime("%B %d, %Y") }}
                 </strong>
 
                 <span>
-                    {{ period["flow"]|capitalize }} flow
+                    {{ period.flow|capitalize }} flow
                 </span>
 
             </div>
 
             <div class="recent-period-duration">
 
-                {% if item["duration"] %}
-                    {{ item["duration"] }} days
+                {% set duration = ((period.end_date - period.start_date).days + 1) if period.end_date else None %}
+                {% if duration %}
+                    {{ duration }} {% if duration == 1 %}day{% else %}days{% endif %}
                 {% else %}
                     Ongoing
                 {% endif %}
@@ -306,7 +305,8 @@
 
     <p class="dashboard-disclaimer">
         Period and fertility predictions are estimates based on your
-        logged data and should not be used as medical advice.
+        logged data, not guaranteed dates or medical advice. These estimates
+        should not be used as contraceptive advice or as a diagnosis.
     </p>
 
 

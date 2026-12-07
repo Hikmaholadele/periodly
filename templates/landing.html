@@ -1,30 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>Periodly</title>
+{% block title %}Periodly | Understand your cycle{% endblock %}
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
-</head>
-
-<body>
-
-    <h1>Periodly</h1>
-
-    <p>Understand your cycle. Understand your body.</p>
-
-    <a href="{{ url_for('register') }}">
-        Get Started
-    </a>
-
-    <a href="{{ url_for('signin') }}">
-        Sign In
-    </a>
-
-</body>
-</html>
+{% block content %}
+<section class="landing-page">
+    <div class="landing-copy">
+        <p class="dashboard-eyebrow">YOUR CYCLE, YOUR RHYTHM</p>
+        <h1>Understand your cycle. Understand your body.</h1>
+        <p class="landing-lead">A calm, private place to log periods, notice patterns and view thoughtful estimates from your own history.</p>
+        <div class="landing-actions">
+            <a href="{{ url_for('register') }}" class="primary-button">Create free account</a>
+            <a href="{{ url_for('signin') }}" class="secondary-button">Sign in</a>
+        </div>
+        <p class="landing-disclaimer">Periodly provides estimates, not medical diagnoses or contraceptive advice.</p>
+    </div>
+    <div class="landing-preview" aria-label="Cycle tracking preview">
+        <div class="preview-label">This cycle</div>
+        <div class="preview-ring"><span>Day</span><strong>12</strong></div>
+        <div class="preview-details">
+            <div><span>Next estimate</span><strong>24 days</strong></div>
+            <div><span>Average cycle</span><strong>28 days</strong></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
